@@ -19,51 +19,58 @@ const pageUrl = `${siteUrl}/`;
 const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 const metaImage = `${siteUrl}${ogImagePath}`;
 const xUrl = "https://x.com/colinarms";
+const repoUrl = "https://github.com/seeARMS/draftside";
 const robotsContent = "index, follow, max-image-preview:large, max-snippet:-1";
-const structuredData = JSON.stringify([
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteName,
-    url: siteUrl,
-    description,
-    inLanguage: "en-US",
-    publisher: {
-      "@type": "Person",
-      name: authorName,
-      url: xUrl,
+// The same @id armstr.ng uses for Colin, so search engines tie this app to him.
+const author = {
+  "@type": "Person",
+  "@id": "https://armstr.ng/#person",
+  name: authorName,
+  url: "https://armstr.ng/",
+  sameAs: [xUrl, "https://github.com/seeARMS", "https://linkedin.com/in/colinarms"],
+};
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: siteName,
+      url: pageUrl,
+      description,
+      inLanguage: "en-US",
+      publisher: { "@id": author["@id"] },
     },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: siteName,
-    url: pageUrl,
-    description,
-    applicationCategory: "ProductivityApplication",
-    operatingSystem: "Any modern Chrome browser",
-    browserRequirements: "Chrome with built-in AI availability for local Gemini Nano features",
-    image: metaImage,
-    isAccessibleForFree: true,
-    author: {
-      "@type": "Person",
-      name: authorName,
-      url: xUrl,
+    {
+      "@type": "WebApplication",
+      "@id": `${siteUrl}/#app`,
+      name: siteName,
+      url: pageUrl,
+      description,
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "Any modern Chrome browser",
+      browserRequirements: "Chrome with built-in AI availability for local Gemini Nano features",
+      image: metaImage,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      author,
+      creator: { "@id": author["@id"] },
+      sameAs: [repoUrl],
+      featureList: [
+        "Open source",
+        "Runs 100% offline in the browser",
+        "On-device Chrome built-in Gemini Nano",
+        "Ghost sentence completions accepted with Tab",
+        "Inline alternate wording suggestions",
+        "Draft classification: form, intent, stance, friction, next move",
+        "Private Vault: passkey-encrypted drafts via WebAuthn PRF",
+        "Persistent local drafts in browser storage",
+        "Installable as a progressive web app",
+      ],
+      keywords: "open source writing editor, offline AI writing, local-first writing app, Gemini Nano writing tool, Chrome built-in AI editor, on-device AI writing, private drafting tool, passkey encrypted notes, WebAuthn PRF vault",
     },
-    featureList: [
-      "Open source",
-      "Runs 100% offline in the browser",
-      "On-device Chrome built-in Gemini Nano",
-      "Ghost sentence completions accepted with Tab",
-      "Inline alternate wording suggestions",
-      "Draft classification: form, intent, stance, friction, next move",
-      "Private Vault: passkey-encrypted drafts via WebAuthn PRF",
-      "Persistent local drafts in browser storage",
-      "Installable as a progressive web app",
-    ],
-    keywords: "open source writing editor, offline AI writing, local-first writing app, Gemini Nano writing tool, Chrome built-in AI editor, on-device AI writing, private drafting tool, passkey encrypted notes, WebAuthn PRF vault",
-  },
-]);
+  ],
+});
 ---
 
 <!DOCTYPE html>
