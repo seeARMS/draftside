@@ -7,11 +7,11 @@ import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
 import DraftsideEditor from "../components/editor/DraftsideEditor";
 import PwaRegistration from "../components/PwaRegistration.astro";
+import { editorDescription, siteName } from "../site-meta.js";
 import "../styles/global.css";
 
-const pageTitle = "Draftside";
-const pageDescription =
-  "A private offline writing editor powered by TipTap and Chrome built-in Gemini Nano.";
+const pageTitle = siteName;
+const pageDescription = editorDescription;
 ---
 
 <!DOCTYPE html>
@@ -29,6 +29,8 @@ const pageDescription =
     <meta name="apple-mobile-web-app-title" content={pageTitle} />
     <meta name="description" content={pageDescription} />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="alternate" type="text/markdown" href="/write.md" />
+    <link rel="describedby" href="/llms.txt" />
     <script is:inline>
       (() => {
         const applyTheme = (theme) => {

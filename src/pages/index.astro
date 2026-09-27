@@ -4,12 +4,21 @@ import Analytics from "../components/Analytics.astro";
 import PwaRegistration from "../components/PwaRegistration.astro";
 import {
   authorName,
+  closingHeading,
+  closingText,
   defaultSiteUrl,
   description,
+  heroNote,
+  intro,
   ogImageAlt,
   ogImagePath,
+  reasons,
+  repoUrl,
   siteName,
+  tagline,
   title,
+  whyHeading,
+  whyLabel,
   xHandle,
 } from "../site-meta.js";
 import "../styles/global.css";
@@ -19,14 +28,15 @@ const pageUrl = `${siteUrl}/`;
 const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 const metaImage = `${siteUrl}${ogImagePath}`;
 const xUrl = "https://x.com/colinarms";
-const repoUrl = "https://github.com/seeARMS/draftside";
 const robotsContent = "index, follow, max-image-preview:large, max-snippet:-1";
+const [offline, onDevice, assistant, suggestions, vault] = reasons;
 // The same @id armstr.ng uses for Colin, so search engines tie this app to him.
 const author = {
   "@type": "Person",
   "@id": "https://armstr.ng/#person",
   name: authorName,
   url: "https://armstr.ng/",
+  disambiguatingDescription: "Founder and CEO of Paragraph (paragraph.com), a software engineer and entrepreneur in the San Francisco Bay Area who previously worked at Google and Coinbase.",
   sameAs: [xUrl, "https://github.com/seeARMS", "https://linkedin.com/in/colinarms"],
 };
 const structuredData = JSON.stringify({
@@ -47,6 +57,7 @@ const structuredData = JSON.stringify({
       name: siteName,
       url: pageUrl,
       description,
+      disambiguatingDescription: "Open-source writing editor at draftside.ai, made by Colin Armstrong, that runs in the browser and uses Chrome's built-in Gemini Nano for on-device AI, with no account or server-side model.",
       applicationCategory: "ProductivityApplication",
       operatingSystem: "Any modern Chrome browser",
       browserRequirements: "Chrome with built-in AI availability for local Gemini Nano features",
@@ -93,6 +104,8 @@ const structuredData = JSON.stringify({
     <meta name="googlebot" content={robotsContent} />
     <link rel="canonical" href={pageUrl} />
     <link rel="sitemap" type="application/xml" href={sitemapUrl} />
+    <link rel="alternate" type="text/markdown" href="/index.md" />
+    <link rel="describedby" href="/llms.txt" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -404,7 +417,7 @@ const structuredData = JSON.stringify({
           </a>
           <div class="flex items-center gap-4 text-zinc-500 dark:text-zinc-400 sm:gap-5">
             <a href="/write" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">Write</a>
-            <a href="https://github.com/seeARMS/draftside" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">GitHub</a>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">GitHub</a>
             <button
               type="button"
               onclick="toggleDarkMode()"
@@ -427,18 +440,19 @@ const structuredData = JSON.stringify({
         <section class="relative overflow-hidden px-6 pb-14 pt-12 sm:pt-14 md:pb-20 md:pt-20 xl:min-h-[82svh]">
           <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] xl:gap-6">
             <div class="max-w-2xl">
-              <p class="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-500">Open source · 100% offline · Local AI</p>
+              <p class="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-500">{tagline}</p>
               <h1 class="text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-zinc-950 text-balance dark:text-zinc-50 sm:text-6xl md:text-7xl">
-                Draftside
+                {siteName}
               </h1>
               <p class="mt-6 max-w-[38rem] text-base leading-7 text-zinc-600 text-pretty dark:text-zinc-400 sm:text-lg sm:leading-8">
-                An open source writing editor that runs entirely in your browser. Chrome's built-in Gemini Nano powers inline completions, rewrites, alternate phrasing, translation, and draft classification &mdash; all on your device.
+                {intro}
               </p>
+              {/* index.md.ts repeats these button labels; update both. */}
               <div class="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
                 <a href="/write" class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-zinc-950 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 sm:w-auto">
                   Start writing
                 </a>
-                <a href="https://github.com/seeARMS/draftside" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-zinc-200 px-5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900 sm:w-auto">
+                <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-zinc-200 px-5 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900 sm:w-auto">
                   <svg viewBox="0 0 24 24" class="h-4 w-4 opacity-80" fill="currentColor" aria-hidden="true">
                     <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-1.92c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.27-5.24-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17.92-.26 1.9-.39 2.88-.39s1.96.13 2.88.39c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.07 0 4.4-2.7 5.37-5.27 5.65.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z" />
                   </svg>
@@ -446,7 +460,7 @@ const structuredData = JSON.stringify({
                 </a>
               </div>
               <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-500">
-                No account. No API key. No backend AI. 100% free &amp; open source.
+                {heroNote}
               </p>
             </div>
 
@@ -490,9 +504,9 @@ const structuredData = JSON.stringify({
         <section id="how-it-works" class="px-6 py-16 md:py-20">
           <div class="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.85fr_1.15fr] md:items-start">
             <div>
-              <p class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-500">Why it exists</p>
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-500">{whyLabel}</p>
               <h2 class="mt-4 max-w-md text-3xl font-semibold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50 md:text-4xl">
-                AI help that stays beside the draft, not above it.
+                {whyHeading}
               </h2>
             </div>
             <div class="grid gap-8 sm:grid-cols-2 [&>div]:border-t [&>div]:border-zinc-200 [&>div]:pt-5 dark:[&>div]:border-zinc-800">
@@ -503,8 +517,8 @@ const structuredData = JSON.stringify({
                   <path d="M11 27h17" />
                   <line x1="9" y1="9" x2="33" y2="33" />
                 </svg>
-                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">100% offline. Always.</h3>
-                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">Drafts live in your browser's storage. Install Draftside as a PWA and keep writing on a plane, in a tunnel, or anywhere there's no network.</p>
+                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">{offline.title}</h3>
+                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">{offline.text}</p>
               </div>
               <div>
                 <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mb-4 h-9 w-9 text-zinc-400 dark:text-zinc-500">
@@ -523,16 +537,16 @@ const structuredData = JSON.stringify({
                   <line x1="29" y1="20" x2="33" y2="20" />
                   <line x1="29" y1="26" x2="33" y2="26" />
                 </svg>
-                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">On-device Gemini Nano</h3>
-                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">Chrome runs the model on your machine. No API keys, no rate limits, no backend model calls. Your draft never leaves the tab.</p>
+                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">{onDevice.title}</h3>
+                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">{onDevice.text}</p>
               </div>
               <div>
                 <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mb-4 h-9 w-9 text-zinc-400 dark:text-zinc-500">
                   <path d="M7 14a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-8l-5 4v-4h-5a4 4 0 0 1-4-4z" />
                   <path d="M20 13l1.4 3.1 3.1 1.4-3.1 1.4L20 22l-1.4-3.1-3.1-1.4 3.1-1.4z" />
                 </svg>
-                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">An assistant, not just autocomplete</h3>
-                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">Chat with the draft, translate selections to another language, transcribe a voice note, or ask the local model to read what you've written and name its form, intent, stance, and friction. Every pass runs in the tab.</p>
+                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">{assistant.title}</h3>
+                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">{assistant.text}</p>
               </div>
               <div>
                 <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mb-4 h-9 w-9 text-zinc-400 dark:text-zinc-500">
@@ -543,8 +557,8 @@ const structuredData = JSON.stringify({
                   <rect x="22" y="25" width="9" height="5" rx="1" />
                   <line x1="24.5" y1="27.5" x2="28.5" y2="27.5" />
                 </svg>
-                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Suggestions, not interruptions</h3>
-                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">Pause briefly and Draftside offers a faint continuation. Highlight a phrase to swap in alternate wording. Tab to accept, keep typing to ignore.</p>
+                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">{suggestions.title}</h3>
+                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">{suggestions.text}</p>
               </div>
               <div class="sm:col-span-2">
                 <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mb-4 h-9 w-9 text-zinc-400 dark:text-zinc-500">
@@ -552,8 +566,8 @@ const structuredData = JSON.stringify({
                   <rect x="16" y="20" width="8" height="6" rx="1" />
                   <path d="M17.5 20v-2.5a2.5 2.5 0 0 1 5 0V20" />
                 </svg>
-                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">A vault, sealed to your passkey</h3>
-                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">Move sensitive drafts into a Private Vault encrypted on this device. Touch ID, Windows Hello, or a hardware key unlocks them. There's no password to phish, no key on a server, and a one-time recovery code in case you lose the device.</p>
+                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">{vault.title}</h3>
+                <p class="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">{vault.text}</p>
               </div>
             </div>
           </div>
@@ -562,9 +576,9 @@ const structuredData = JSON.stringify({
         <section class="px-6 pb-24 pt-6 md:pb-28">
           <div class="mx-auto max-w-6xl border-t border-zinc-200 pt-12 dark:border-zinc-800">
             <div class="max-w-2xl">
-              <h2 class="text-3xl font-semibold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50">Open a blank page with a useful edge.</h2>
+              <h2 class="text-3xl font-semibold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50">{closingHeading}</h2>
               <p class="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-                Draftside is built for notes, essays, posts, and any draft that benefits from a second pass without leaving the writing flow. Open source, no account, runs in your browser. Open it and start typing.
+                {closingText}
               </p>
               <a href="/write" class="mt-7 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-zinc-950 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 sm:w-auto">
                 Start writing
@@ -579,7 +593,7 @@ const structuredData = JSON.stringify({
           <span>&copy; 2026 <a href="https://armstr.ng" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">Colin Armstrong</a></span>
           <div class="flex items-center gap-6">
             <a href="/write" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">Write</a>
-            <a href="https://github.com/seeARMS/draftside" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">GitHub</a>
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">GitHub</a>
             <a href={xUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100">@colinarms</a>
           </div>
         </div>
