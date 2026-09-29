@@ -2,7 +2,7 @@
 
 An open-source writing editor that runs 100% offline. Chrome's built-in Gemini Nano powers inline completions, rewrites, alternate phrasing, translation, chat, transcription, and draft classification — all on your device, without a model backend.
 
-**Live:** [draftside.ai](https://draftside.ai)
+**Live:** [draftside.ai](https://draftside.ai). Made by [Colin Armstrong](https://armstr.ng).
 
 ## Why
 
@@ -104,4 +104,4 @@ For vulnerability reports, please see [SECURITY.md](./SECURITY.md).
 
 ## License
 
-[MIT](./LICENSE) © Colin Armstrong
+[MIT](./LICENSE) © [Colin Armstrong](https://armstr.ng)
