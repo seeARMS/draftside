@@ -25,6 +25,8 @@ export default {
         headers.set("content-type", "text/markdown; charset=utf-8");
         headers.set("vary", "Accept");
         headers.set("link", `<${new URL(md.page, url).href}>; rel="canonical"`);
+        if (md.negotiated) headers.set("cache-control", "no-store");
+        else headers.set("x-robots-tag", "noindex");
         return new Response(request.method === "HEAD" ? null : file.body, { headers });
       }
     }
@@ -51,11 +53,12 @@ async function page(request: Request, env: Env, ctx: Context) {
 function markdownFor(path: string, accept: string | null) {
   // Pages other than / build to folders (write/index.html), which Cloudflare
   // serves with a trailing slash, so /write.md stands for /write/.
-  if (path.endsWith(".md")) return { file: path, page: path === "/index.md" ? "/" : `${path.slice(0, -3)}/` };
+  if (path.endsWith(".md"))
+    return { file: path, page: path === "/index.md" ? "/" : `${path.slice(0, -3)}/`, negotiated: false };
   if (!prefersMarkdown(accept)) return undefined;
-  if (path === "/") return { file: "/index.md", page: "/" };
+  if (path === "/") return { file: "/index.md", page: "/", negotiated: true };
   const page = path.replace(/\/$/, "");
   // Page addresses only, not files.
   if (/\.[^/]*$/.test(page)) return undefined;
-  return { file: `${page}.md`, page: path };
+  return { file: `${page}.md`, page: path, negotiated: true };
 }

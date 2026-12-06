@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "If you reference Draftside in an article, video, or project, please cite it using this metadata."
+title: "Draftside"
+abstract: "Open-source, offline writing editor that runs in the browser using Chrome's built-in Gemini Nano for on-device AI with no account or backend model."
+authors:
+  - family-names: "Armstrong"
+    given-names: "Colin"
+    alias: "seeARMS"
+    affiliation: "Paragraph"
+    email: "colin@armstr.ng"
+    website: "https://armstr.ng"
+url: "https://draftside.ai"
+repository-code: "https://github.com/seeARMS/draftside"
+license: "MIT"
+keywords:
+  - writing
+  - offline
+  - local-ai
+  - gemini-nano
+  - pwa
